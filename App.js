@@ -1,18 +1,3 @@
-/**
- * PROYECTO #1 - Signos del Zodiaco
- * Universidad Técnica Nacional
- * Curso: Web 3 / Desarrollo Móvil
- *
- * Basado en el Ejemplo #2 de React Native (FlatList con imágenes locales)
- *
- * INSTRUCCIONES DE USO:
- * 1. Cree un nuevo proyecto: npx react-native init ProyectoZodiaco
- * 2. Copie este archivo App.js en la raíz del proyecto.
- * 3. Cree la carpeta: assets/imagenes/  dentro del proyecto.
- * 4. Copie todas las imágenes del Zodiaco dentro de assets/imagenes/
- * 5. Copie el logo de la universidad en assets/logo_universidad.png
- * 6. Ejecute: npx react-native run-android  (o run-ios)
- */
 
 import {
   FlatList,
@@ -24,9 +9,7 @@ import {
   View,
 } from 'react-native';
 
-// ─────────────────────────────────────────────
-//  DATOS LOCALES DE CADA SIGNO ZODIACAL
-// ─────────────────────────────────────────────
+//  DATOS DE CADA SIGNO ZODIACAL
 const signosZodiaco = [
   {
     id: '1',
@@ -138,9 +121,7 @@ const signosZodiaco = [
   },
 ];
 
-// ─────────────────────────────────────────────
 //  COLORES POR ELEMENTO
-// ─────────────────────────────────────────────
 const coloresElemento = {
   Fuego: '#FF6B35',
   Tierra: '#6B8F4E',
@@ -148,9 +129,7 @@ const coloresElemento = {
   Agua:   '#3A86B4',
 };
 
-// ─────────────────────────────────────────────
-//  COMPONENTE: Tarjeta de cada signo
-// ─────────────────────────────────────────────
+// Tarjeta de cada signo
 const TarjetaSigno = ({ item }) => {
   const colorElemento = coloresElemento[item.elemento] || '#888';
 
@@ -194,9 +173,7 @@ const TarjetaSigno = ({ item }) => {
   );
 };
 
-// ─────────────────────────────────────────────
 //  COMPONENTE PRINCIPAL
-// ─────────────────────────────────────────────
 const App = () => {
   return (
     <SafeAreaView style={styles.contenedorPrincipal}>
@@ -215,7 +192,7 @@ const App = () => {
         </View>
       </View>
 
-      {/* Lista de signos usando FlatList (Ejemplo #2) */}
+      {/* Lista de signos */}
       <FlatList
         data={signosZodiaco}
         keyExtractor={item => item.id}
@@ -227,9 +204,7 @@ const App = () => {
   );
 };
 
-// ─────────────────────────────────────────────
 //  ESTILOS
-// ─────────────────────────────────────────────
 const styles = StyleSheet.create({
   contenedorPrincipal: {
     flex: 1,
